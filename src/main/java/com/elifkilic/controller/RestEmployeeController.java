@@ -1,6 +1,7 @@
 package com.elifkilic.controller;
 
 import com.elifkilic.model.Employee;
+import com.elifkilic.model.UpdateEmployeeRequest;
 import com.elifkilic.repository.EmployeeRepository;
 import com.elifkilic.services.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,4 +44,8 @@ public class RestEmployeeController {
         return employeeService.deleteEmployee(id);
     }
 
+    @PutMapping(path = "/update-employee/{id}")
+    public Employee updateEmployee(@PathVariable(name = "id") String id, @RequestBody UpdateEmployeeRequest request){
+        return employeeService.updateEmployee(id, request);
+    }
 }

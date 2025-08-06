@@ -1,9 +1,12 @@
 package com.elifkilic.services;
 
 import com.elifkilic.model.Employee;
+import com.elifkilic.model.UpdateEmployeeRequest;
 import com.elifkilic.repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
 import java.util.List;
 
 @Service
@@ -30,5 +33,9 @@ public class EmployeeService {
 
     public boolean deleteEmployee(String id){
         return employeeRepository.deleteEmployee(id);
+    }
+
+    public Employee updateEmployee(String id, @RequestBody UpdateEmployeeRequest request){
+        return employeeRepository.updateEmployee(id, request);
     }
 }
